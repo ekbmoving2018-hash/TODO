@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="{{ ui_theme }}" data-density="{{ ui_density }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/variables.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}" />
+  </head>
+  <body class="app-body">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Sidebar">
+        {% include "sidebar.html" %}
+      </aside>
+      <main class="main" aria-label="Main">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <div class="main__inner">
+    <header class="page-header">
+      <div class="page-header__title">{{ page_title }}</div>
+      <div class="page-header__subtitle">
+        <span class="badge">{{ count_active }} Active</span>
+        <span class="badge">{{ count_completed }} Completed</span>
+      </div>
+    </header>
+
+    <section class="card card--pad add-task" aria-label="Add task">
+      <form class="add-task__form" method="post" action="/tasks">
+        <input type="hidden" name="filter" value="{{ filter }}" />
+        <input
+          class="input"
+          name="title"
+          type="text"
+          autocomplete="off"
+          placeholder="Add a task…"
+          required
+        />
+        <button class="btn btn--primary" type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="card card--pad" aria-label="Task list">
+      {% if tasks|length == 0 %}
+        <div class="empty-state">
+          <div class="empty-state__title">No tasks here</div>
+          <div class="empty-state__text">Add something you want to get done.</div>
+        </div>
+      {% else %}
+        <ul class="task-list" data-task-list>
+          {% for task in tasks %}
+            {% include "task_item.html" %}
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+  </div>
+{% endblock %}

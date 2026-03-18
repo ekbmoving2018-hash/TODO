@@ -1,0 +1,22 @@
+<li class="task {% if task.completed %}task--completed{% endif %}" data-task-id="{{ task.id }}">
+  <form class="task__toggle" method="post" action="/tasks/{{ task.id }}/toggle">
+    <input type="hidden" name="filter" value="{{ filter }}" />
+    <label class="checkbox">
+      <input class="checkbox__input" type="checkbox" {% if task.completed %}checked{% endif %} onchange="this.form.submit()" />
+      <span class="checkbox__box" aria-hidden="true"></span>
+      <span class="sr-only">Toggle task</span>
+    </label>
+    <noscript>
+      <button class="btn btn--ghost btn--sm" type="submit">Toggle</button>
+    </noscript>
+  </form>
+
+  <div class="task__title" title="{{ task.title }}">{{ task.title }}</div>
+
+  <form class="task__delete" method="post" action="/tasks/{{ task.id }}/delete">
+    <input type="hidden" name="filter" value="{{ filter }}" />
+    <button class="btn btn--ghost btn--sm btn--danger" type="submit" aria-label="Delete task">
+      Delete
+    </button>
+  </form>
+</li>

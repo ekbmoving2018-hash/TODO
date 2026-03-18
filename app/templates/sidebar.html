@@ -1,0 +1,29 @@
+<div class="sidebar__inner">
+  <div class="sidebar__header">
+    <div class="sidebar__title">{{ app_title }}</div>
+  </div>
+
+  <nav class="nav" aria-label="Filters">
+    <a
+      class="nav-item {% if filter == 'all' %}nav-item--active{% endif %}"
+      href="/?filter=all"
+    >
+      <span class="nav-item__label">All</span>
+      <span class="nav-item__meta">{{ count_all }}</span>
+    </a>
+    <a
+      class="nav-item {% if filter == 'active' %}nav-item--active{% endif %}"
+      href="/?filter=active"
+    >
+      <span class="nav-item__label">Active</span>
+      <span class="nav-item__meta">{{ count_active }}</span>
+    </a>
+    <a
+      class="nav-item {% if filter == 'completed' %}nav-item--active{% endif %}"
+      href="/?filter=completed"
+    >
+      <span class="nav-item__label">Completed</span>
+      <span class="nav-item__meta">{{ count_completed }}</span>
+    </a>
+  </nav>
+</div>
